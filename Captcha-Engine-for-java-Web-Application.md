@@ -55,4 +55,19 @@ The below code shows, how you can get CAPTCHA on your HTML page. src value is th
                         <img src='/TestCase/captcha'>
 
 
+**Step-4**
+The below code shows, how you can get CAPTCHA Object in your servlet or service to validate captcha value entered by user.
+
+
+public class MyServlet extends HttpServlet
+{
+public void doGet(HttpServletRequest rq,HttpServletResponse rs)
+{
+try
+{
+Captcha captcha=(Captcha) rq.getSession().getAttribute("Captcha");
+String captchaStr=rq.getParameter("captcha");
+boolean captchaVal=captcha.isValid(captchaStr);
+...
+
 
