@@ -56,7 +56,9 @@ The below code shows, how you can get CAPTCHA on your HTML page. src value is th
 **Step-5**
 	Add the following code in your servlet (or service) where you want to get Captcha Object to verify the captcha value given by the user.
 
-`import captcha.engine.version.one.pojo.*;`
+`import captcha.engine.version.one.pojo.*;
+Captcha captcha=(Captcha) rq.getSession().getAttribute("Captcha");
+`
 See the Testcase [here](https://github.com/sominshah/Captcha-Engine/tree/master/Captcha-Engine)
 Done!
 
