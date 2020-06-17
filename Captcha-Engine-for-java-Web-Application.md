@@ -9,7 +9,7 @@
 **Step-2**
 ### include this downloaded jar file in your WEB-INF/lib/. folder.
 **Step-3**
-### add the following xml elements in your web application's deployment descriptor (web.xml).You can also modify **init-param values ** according to your need. 
+### add the following XML elements in your web application's deployment descriptor (web.xml). You can also modify **init-param values ** according to your need. 
     
       `<servlet> 
        <servlet-name>CaptchaEngine</servlet-name>
@@ -50,7 +50,7 @@
     </servlet-mapping>`
 
 **Step-4**
-The below code shows, how you can get CAPTCHA on your HTML page. src value is the absolute URL of captcha engine servlet. Which we have already added in the deployment descriptor.(web.xml)
+The below code shows, how you can get CAPTCHA on your HTML page. src value is the absolute URL of the captcha engine servlet. Which we have already added in the deployment descriptor. (web.xml)
         
                         <img src='/TestCase/captcha'>
 **Step-5**
@@ -84,6 +84,5 @@ if(captchaVal)
 
 See the Testcase [here](https://github.com/sominshah/Captcha-Engine/tree/master/Captcha-Engine)
 Done!
-
 
 
