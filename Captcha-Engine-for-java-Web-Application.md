@@ -1,4 +1,4 @@
-``  # What is CAPTCHA?
+ # What is CAPTCHA?
 ### CAPTCHA (Completely Automated Public Turing test to tell Computers and Humans Apart) is a test that consists of a certain amount of symbols that the user needs to type correctly to fill in the form.
 # What is the Captcha Engine Library?
 ### Captcha Engine is a tool that can be used in any java web application to provide captcha service. it is a very lightweight and highly flexible that can easily be customized and provide a smooth experience.
@@ -57,7 +57,6 @@ The below code shows, how you can get CAPTCHA on your HTML page. src value is th
 	Add the following code in your servlet (or service) where you want to get Captcha Object to verify the captcha value given by the user.
 
 `import captcha.engine.version.one.pojo.*;
-// ...
 
 public class ServletName extends HttpServlet
 {
@@ -78,9 +77,7 @@ if(captchaVal)
 {
 // captcha value entered by user is invalid 
 //do some thing
-}
-/* Some other code */
-`
+}`
 
 See the Testcase [here](https://github.com/sominshah/Captcha-Engine/tree/master/Captcha-Engine)
 Done!
