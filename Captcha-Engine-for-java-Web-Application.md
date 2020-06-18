@@ -64,5 +64,6 @@ The below code shows, how you can get CAPTCHA Object in your servlet (or service
 ### Using this Captcha Object you can easily validate the captcha value entered by the user.
 `boolean captchaVal=captcha.isValid(captchaStr);  //captchaStr is the string  entered by the user, retrieved from query string.`
 ### **isValid** method will return true if captchaStr (string entered by the user) matches with captcha ,otherwise false;
+## **Makesure you have included captcha engine's jar file while compiling your servlet(or service) class file wherever you are using it.**
 ## see the complete testcase [here](https://github.com/sominshah/Captcha-Engine/tree/master/Captcha-Engine)
 
