@@ -2,7 +2,8 @@
 ### CAPTCHA (Completely Automated Public Turing test to tell Computers and Humans Apart) is a test that consists of a certain amount of symbols that the user needs to type correctly to fill in the form.
 # What is the Captcha Engine Library?
 ### Captcha Engine is a tool that can be used in any java web application to provide captcha service. it is a very lightweight and highly flexible that can easily be customized and provide a smooth experience.
-
+##  Technologies used in this project
+### _Language java [core java, graphics2d, Font matrix, Reflection API, Gradle, Collection classes, java utility,java servlet]_
 ## See the source code here - [captcha Engine source code](https://github.com/sominshah/Captcha-Engine/tree/master/Captcha-Engine/captcha/engine/version/one)
 ### _if you want to use captcha Engine you don't need to download source code instead follow the below instructions_.
 # How to use Captcha Engine in your java web application?
@@ -69,4 +70,3 @@ The below code shows, how you can get CAPTCHA Object in your servlet (or service
 ### **isValid** method will return true if captchaStr (string entered by the user) matches with captcha ,otherwise false;
 ## **Makesure you have included captcha engine's jar file while compiling your servlet(or service) class file wherever you are using it.**
 ## see the complete testcase [here](https://github.com/sominshah/Captcha-Engine/tree/master/Captcha-Engine)
-
