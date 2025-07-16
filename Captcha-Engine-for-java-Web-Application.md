@@ -1,72 +1,158 @@
- # What is CAPTCHA?
-### CAPTCHA (Completely Automated Public Turing test to tell Computers and Humans Apart) is a test that consists of a certain amount of symbols that the user needs to type correctly to fill in the form.
-# What is the Captcha Engine Library?
-### Captcha Engine is a tool that can be used in any java web application to provide captcha service. it is a very lightweight and highly flexible that can easily be customized and provide a smooth experience.
-##  Technologies used in this project
-### _Language java [core java, graphics2d, Font matrix, Reflection API, Gradle, Collection classes, java utility,java servlet]_
-## See the source code here - [captcha Engine source code](https://github.com/sominshah/Captcha-Engine/tree/master/Captcha-Engine/captcha/engine/version/one)
-### _if you want to use captcha Engine you don't need to download source code instead follow the below instructions_.
-# How to use Captcha Engine in your java web application?
-## following steps should be followed to use captcha engine-
-**Step-1**
-### Download the jar file from ## here [Download](https://github.com/sominshah/Captcha-Engine/blob/master/Captcha-Engine/WEB-INF/lib/captcha_v.1.jar)
-**Step-2**
-### include this downloaded jar file in your WEB-INF/lib/. folder.
-**Step-3**
-### add the following XML elements in your web application's deployment descriptor (web.xml). You can also modify **init-param values ** according to your need. 
-    
-      `<servlet> 
-       <servlet-name>CaptchaEngine</servlet-name>
-      <servlet-class>captcha.engine.version.one.web.CaptchaEngineWeb</servlet-class> <!-- Captcha Engine Servlet Class-->
-	
-	<init-param>
-		<param-name>CaptchaHeight</param-name>              <!-- Captcha Height is 50 by default if you don't add this param-->
-		<param-value>50</param-value>
-	</init-param>
 
-	<init-param>	
-	<param-name>CaptchaWidth</param-name>                       <!-- Captcha Width is 150 by default if you don't add this param-->
-		<param-value>150</param-value>
-    	</init-param>
+# 🔐 Captcha Engine (Java)
 
+## What is CAPTCHA?
 
-	<init-param>		
-		<param-name>NumberOfFonts</param-name>              <!-- Number of fonts are 5 by default if you don't add this param-->
-		<param-value>6</param-value>
-	</init-param>
+**CAPTCHA** stands for _Completely Automated Public Turing test to tell Computers and Humans Apart_.  
+It is a security feature used to prevent bots from interacting with web forms by asking users to type characters from a distorted image.
 
+---
 
-    	<init-param>
-	<param-name>BackgroundColor</param-name>
-		<param-value>Green</param-value>                 <!-- Default value of Captcha background Color is White if you don't add this param.
-                                                                          Other colors can also be added like BLACK, BLUE, YELLOW, ORANGE, GRAY,CYAN-->
-    	</init-param>
-	<init-param>
-	<param-name>FontColor</param-name>
-		<param-value>Black</param-value>                 <!-- Default value of Captcha Font Color is Black if you don't add this param.
-                                                                          Other colors can also be added like BLACK, BLUE, YELLOW, ORANGE, GRAY,CYAN-->
-    	</init-param>
-	</servlet>
+## ⚙️ What is the Captcha Engine Library?
 
-    <servlet-mapping>
-        <servlet-name>CaptchaEngine</servlet-name>              <!-- Url pattern for captcha-->
-        <url-pattern>/captcha</url-pattern>              
-    </servlet-mapping>`
+`Captcha Engine` is a lightweight, pluggable Java library that provides customizable CAPTCHA services for servlet-based web applications.
 
-**Step-4**
-The below code shows, how you can get CAPTCHA on your HTML page. src value is the absolute URL of the captcha engine servlet. Which we have already added in the deployment descriptor. (web.xml)
-        
-                        <img src='/TestCase/captcha'>
+- ✅ Plug-and-play JAR file – no source code required  
+- 🎨 Highly customizable – size, fonts, background, font colors  
+- 🧩 Easy integration via `web.xml`  
+- 💡 Stateless and session-safe design
 
-**Step-5**
-The below code shows, how you can get CAPTCHA Object in your servlet (or service) to validate captcha value entered by the user.
+---
 
-### import the blow package in your servlet or service code
-`import captcha.engine.version.one.pojo.*;`
-### Now get the Captcha Object from HttpSession.
-`Captcha captcha=(Captcha) request.getSession().getAttribute("Captcha");`
-### Using this Captcha Object you can easily validate the captcha value entered by the user.
-`boolean captchaVal=captcha.isValid(captchaStr);  //captchaStr is the string  entered by the user, retrieved from query string.`
-### **isValid** method will return true if captchaStr (string entered by the user) matches with captcha ,otherwise false;
-## **Makesure you have included captcha engine's jar file while compiling your servlet(or service) class file wherever you are using it.**
-## see the complete testcase [here](https://github.com/sominshah/Captcha-Engine/tree/master/Captcha-Engine)
+## 💻 Technologies Used
+
+- **Language:** Java  
+- **APIs & Libraries:** Graphics2D, Font Matrix, Reflection API, Java Collections, Servlet API, Gradle
+
+---
+
+## 🔍 Source Code
+
+**[🔗 Captcha Engine Source Code »](https://github.com/sominshah/Captcha-Engine/tree/master/Captcha-Engine/captcha/engine/version/one)**
+
+> _No need to download the full source – follow the simple steps below to integrate it into your application._
+
+---
+
+## 📦 How to Use Captcha Engine in Your Java Web App
+
+### ✅ Step 1: Download the JAR
+
+📥 [Download JAR File](https://github.com/sominshah/Captcha-Engine/blob/master/Captcha-Engine/WEB-INF/lib/captcha_v.1.jar)
+
+---
+
+### ✅ Step 2: Add to Project
+
+Place the downloaded `.jar` file in your project’s library folder:
+```
+WEB-INF/lib/
+```
+
+---
+
+### ✅ Step 3: Configure `web.xml`
+
+Add the following servlet and mapping in your `web.xml`:
+
+```xml
+<servlet> 
+  <servlet-name>CaptchaEngine</servlet-name>
+  <servlet-class>captcha.engine.version.one.web.CaptchaEngineWeb</servlet-class>
+
+  <init-param>
+    <param-name>CaptchaHeight</param-name>
+    <param-value>50</param-value>
+  </init-param>
+
+  <init-param>
+    <param-name>CaptchaWidth</param-name>
+    <param-value>150</param-value>
+  </init-param>
+
+  <init-param>
+    <param-name>NumberOfFonts</param-name>
+    <param-value>6</param-value>
+  </init-param>
+
+  <init-param>
+    <param-name>BackgroundColor</param-name>
+    <param-value>Green</param-value>
+  </init-param>
+
+  <init-param>
+    <param-name>FontColor</param-name>
+    <param-value>Black</param-value>
+  </init-param>
+</servlet>
+
+<servlet-mapping>
+  <servlet-name>CaptchaEngine</servlet-name>
+  <url-pattern>/captcha</url-pattern>
+</servlet-mapping>
+```
+
+> All parameters are optional. If you skip them, default values will be used.
+
+---
+
+### ✅ Step 4: Display CAPTCHA on Your HTML Page
+
+Use the following `<img>` tag in your form:
+
+```html
+<img src="/TestCase/captcha">
+```
+
+This loads a dynamically generated CAPTCHA image from your servlet.
+
+---
+
+### ✅ Step 5: Validate CAPTCHA in Your Servlet/Service
+
+#### 📥 Import the necessary class
+```java
+import captcha.engine.version.one.pojo.*;
+```
+
+#### 🔍 Retrieve the Captcha object from session
+```java
+Captcha captcha = (Captcha) request.getSession().getAttribute("Captcha");
+```
+
+#### ✅ Validate user-entered value
+```java
+boolean isValid = captcha.isValid(captchaStr); // where captchaStr is the user input
+```
+
+> The method `isValid(...)` returns `true` if user input matches the actual CAPTCHA string.
+
+---
+
+## 🧾 Default Configuration Parameters
+
+| Parameter         | Default     | Description                                |
+|------------------|-------------|--------------------------------------------|
+| CaptchaHeight     | `50`        | Height of the CAPTCHA image                |
+| CaptchaWidth      | `150`       | Width of the CAPTCHA image                 |
+| NumberOfFonts     | `5`         | Number of fonts randomly applied           |
+| BackgroundColor   | `White`     | Image background (e.g., Green, Blue, Gray) |
+| FontColor         | `Black`     | CAPTCHA text color                         |
+
+---
+
+## 🧪 Test Case
+
+🧾 [View Full TestCase Example](https://github.com/sominshah/Captcha-Engine/tree/master/Captcha-Engine)
+
+---
+
+## ✅ Tips
+
+> - The CAPTCHA object is stored in `HttpSession` to support multi-user environments.  
+> - Always include the JAR file in both compile and runtime classpaths.  
+> - Customize the servlet by modifying the `<init-param>` values in `web.xml`.
+
+---
+
+Feel free to fork or contribute to the repo!
